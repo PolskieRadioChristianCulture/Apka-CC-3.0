@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Christian Culture 2026 - Asystent Uświęcenia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --color-gold: #C5A059;
+        --color-gold-light: #E2B859;
+        --color-gold-dark: #A68043;
+      }
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: #000000;
+        color: #f4f4f5;
+        overflow: hidden;
+      }
+      .font-serif {
+        font-family: 'Playfair Display', serif;
+      }
+      /* Globalne style dla przewijania (widoczne) */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #27272a;
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--color-gold-dark);
+      }
+
+      /* Niestandardowe paski przewijania dla trybu czytania */
+      .scrollbar-thin {
+        scrollbar-width: thin;
+        scrollbar-color: #a0a0a0 #f1f1f1;
+      }
+      .scrollbar-thumb-zinc-300::-webkit-scrollbar-thumb {
+        background-color: #d4d4d8; /* zinc-300 */
+      }
+      .scrollbar-track-zinc-100::-webkit-scrollbar-track {
+        background-color: #f4f4f5; /* zinc-100 */
+      }
+
+      /* DYNAMIC SPIRITUAL BACKGROUND */
+      .bg-spiritual {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background: radial-gradient(circle at 50% 50%, #121212 0%, #000 100%);
+        overflow: hidden;
+      }
+
+      /* Divine Rays */
+      .divine-rays {
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: conic-gradient(
+          from 180deg at 50% 50%,
+          transparent 0deg,
+          rgba(197, 160, 89, 0.03) 20deg,
+          transparent 40deg,
+          rgba(197, 160, 89, 0.02) 150deg,
+          transparent 180deg
+        );
+        animation: rotateRays 120s linear infinite;
+        filter: blur(40px);
+      }
+
+      /* Radio Waves Silhouette */
+      .radio-waves {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 300px;
+        background: linear-gradient(to top, rgba(197, 160, 89, 0.05), transparent);
+        mask-image: linear-gradient(to right, transparent, black, transparent);
+        opacity: 0.3;
+      }
+
+      /* Particles of Grace */
+      .grace-particle {
+        position: absolute;
+        background: var(--color-gold);
+        border-radius: 50%;
+        opacity: 0.2;
+        filter: blur(2px);
+        animation: floatGrace 20s infinite ease-in-out;
+      }
+
+      @keyframes rotateRays {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+
+      @keyframes floatGrace {
+        0%, 100% { transform: translateY(0) translateX(0); opacity: 0.1; }
+        50% { transform: translateY(-100px) translateX(20px); opacity: 0.3; }
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      
+      /* New animation for full-screen reading mode */
+      @keyframes fadeInScaleUp {
+        from { opacity: 0; transform: scale(0.95); }
+        to { opacity: 1; transform: scale(1); }
+      }
+      .animate-fade-in-scale-up {
+        animation: fadeInScaleUp 0.3s ease-out forwards;
+      }
+
+      @keyframes slideDown {
+        from { opacity: 0; transform: translateY(-20px) translateX(-50%); }
+        to { opacity: 1; transform: translateY(0) translateX(-50%); }
+      }
+
+      @keyframes subtlePulse {
+        0%, 100% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.05); opacity: 0.8; }
+      }
+
+      @keyframes radioPulse {
+        0% { transform: scale(1); box-shadow: 0 0 0 0px rgba(220, 38, 38, 0.4); }
+        50% { transform: scale(1.1); box-shadow: 0 0 10px 4px rgba(220, 38, 38, 0.2); }
+        100% { transform: scale(1); box-shadow: 0 0 0 0px rgba(220, 38, 38, 0.4); }
+      }
+
+      @keyframes slowMarquee {
+        from { transform: translateX(0); }
+        to { transform: translateX(-50%); }
+      }
+
+      /* Floating button pulse animation */
+      @keyframes floatingButtonPulse {
+        0%, 100% { transform: scale(1); box-shadow: 0 0 0 0px rgba(197, 160, 89, 0.4); }
+        50% { transform: scale(1.05); box-shadow: 0 0 10px 4px rgba(197, 160, 89, 0.2); }
+      }
+      .animate-floating-button-pulse {
+        animation: floatingButtonPulse 2s infinite ease-in-out;
+      }
+
+      .animate-fade-in {
+        animation: fadeIn 0.8s ease-out forwards;
+      }
+
+      .animate-slow-marquee {
+        animation: slowMarquee 25s linear infinite;
+        display: flex;
+        width: max-content;
+      }
+
+      .animate-radio-pulse {
+        animation: radioPulse 2s infinite ease-in-out;
+      }
+
+      .neon-red-text {
+        color: #ff3131;
+        text-shadow: 0 0 5px rgba(255, 49, 49, 0.6), 0 0 15px rgba(255, 49, 49, 0.3);
+      }
+
+      .tutorial-highlight {
+        position: relative;
+        z-index: 150 !important;
+        box-shadow: 0 0 0 4px var(--color-gold);
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      /* Dynamic Section Highlighting */
+      .dynamic-section {
+        transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        opacity: 0.4; /* Dimmed by default */
+        transform: scale(0.98); /* Slightly smaller when inactive */
+        border-color: rgba(255, 255, 255, 0.05) !important; /* Default border is lighter */
+        box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Active state */
+      .dynamic-section.active-section {
+        opacity: 1; /* Fully visible */
+        transform: scale(1); /* Full size */
+        border-color: var(--color-gold) !important; /* Highlight border */
+        box-shadow: 0 0 0 2px var(--color-gold), 0 15px 40px -8px rgba(197, 160, 89, 0.5); /* Stronger gold glow */
+        z-index: 10; /* Bring active section slightly forward */
+      }
+
+      /* AGGRESSIVE FIXES FOR BLUE HIGHLIGHTS AND OUTLINES */
+      /* Ensure no default tap highlight on mobile */
+      * { 
+        -webkit-tap-highlight-color: transparent !important;
+        user-select: none !important;
+        -webkit-user-select: none !important;
+        -moz-user-select: none !important;
+        -ms-user-select: none !important;
+      }
+      
+      /* Target all interactive states for all elements (including the header itself) */
+      *:focus-visible,
+      *:focus,
+      *:active,
+      *:hover {
+        outline: none !important;
+        outline-offset: 0 !important;
+        box-shadow: none !important;
+        border-color: transparent !important;
+        background-color: transparent !important;
+        background-image: none !important;
+        text-shadow: none !important;
+        border-radius: 0 !important; 
+        transform: none !important; 
+        transition: none !important; 
+      }
+
+      /* Ensure no selection highlight */
+      ::selection {
+        background: transparent !important;
+        color: inherit !important;
+      }
+      ::-moz-selection {
+        background: transparent !important;
+        color: inherit !important;
+      }
+
+      /* Also target any potential pseudo-elements (::before, ::after) */
+      *::before,
+      *::after {
+        content: none !important;
+        display: none !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        outline: 0 !important;
+        width: 0 !important;
+        height: 0 !important;
+        pointer-events: none !important;
+        border-radius: 0 !important;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

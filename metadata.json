@@ -1,0 +1,8 @@
+{
+  "name": "Apka CC",
+  "description": "Portalowy kalendarz chrześcijański na rok 2026 z inspiracjami AI, radiem na żywo i planerem duchowym. Niedziela jako fundament tygodnia.",
+  "requestFramePermissions": [
+    "geolocation",
+    "microphone"
+  ]
+}
